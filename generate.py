@@ -44,7 +44,8 @@ def main():
     p.add_argument("--cxg_h5ad", required=True)
     p.add_argument("--output_dir", required=True)
     p.add_argument("--name", required=True)
-    p.add_argument("--cell_type", default="CD14 Mono")
+    # nargs: omnibenchmark passes a parameter value unquoted, so "CD14 Mono" arrives as two words
+    p.add_argument("--cell_type", nargs="+", default=["CD14", "Mono"])
     p.add_argument("--n_cells", type=int, default=0, help="0: all cells of the type")
     p.add_argument("--design", choices=["cell", "donor"], default="donor")
     p.add_argument("--fraction", type=float, default=0.05)
@@ -55,6 +56,7 @@ def main():
     p.add_argument("--min_frac", type=float, default=0.01, help="a gene is kept if this share of the cells has a count")
     p.add_argument("--seed", type=int, default=0)
     a = p.parse_args()
+    a.cell_type = " ".join(a.cell_type)
     rng = np.random.default_rng(a.seed)
 
     with h5py.File(a.cxg_h5ad, "r") as f:
