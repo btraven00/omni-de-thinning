@@ -1,0 +1,3 @@
+entrypoints:
+  default: generate.py
+  generate: generate.py

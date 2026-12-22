@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this module, please cite it and the method it wraps (README.md)."
+type: software
+title: "omni-de-thinning: semi-synthetic differential expression data by binomial thinning"
+abstract: "Omnibenchmark module: real counts of one cell type with a random treatment label per cell or per donor and known log fold changes added by binomial thinning."
+authors:
+  - given-names: Ben
+    family-names: Carrillo
+    alias: btraven
+    orcid: "https://orcid.org/0009-0003-5704-4151"
+version: "0.1.0"
+license: MIT
+url: "https://github.com/btraven00/omni-de-thinning"
+repository-code: "https://github.com/btraven00/omni-de-thinning"
